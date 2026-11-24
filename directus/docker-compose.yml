@@ -1,0 +1,19 @@
+# Local Directus CMS for the Jaspr site.
+#   cd directus
+#   copy .env.example .env   (then edit the values)
+#   docker compose up -d
+# Admin UI: http://localhost:8055
+services:
+  directus:
+    image: directus/directus:11.5.1
+    ports:
+      - "8055:8055"
+    volumes:
+      - ./data/database:/directus/database
+      - ./data/uploads:/directus/uploads
+    env_file: .env
+    environment:
+      DB_CLIENT: sqlite3
+      DB_FILENAME: /directus/database/data.db
+      WEBSOCKETS_ENABLED: "false"
+    restart: unless-stopped
