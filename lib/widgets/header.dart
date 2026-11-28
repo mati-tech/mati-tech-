@@ -87,7 +87,7 @@ class HeaderSection extends StatelessWidget {
                           // Add CV download functionality
                           launchUrl(
                             Uri.parse(
-                              "https://drive.google.com/file/d/1xVRp8KqrrtDZRz3-a0Tv8kcuk53XXBY6/view?usp=sharing",
+                              "https://drive.google.com/file/d/1tGC6Q_eYQGksqPHQBbl2x4bGFHDP5QX3/view?usp=drivesdk",
                             ),
                           );
                         }),
@@ -106,7 +106,7 @@ class HeaderSection extends StatelessWidget {
                           // Add CV download functionality
                           launchUrl(
                             Uri.parse(
-                              "https://drive.google.com/file/d/1xVRp8KqrrtDZRz3-a0Tv8kcuk53XXBY6/view?usp=sharing",
+                              "https://drive.google.com/file/d/1tGC6Q_eYQGksqPHQBbl2x4bGFHDP5QX3/view?usp=drivesdk",
                             ),
                           );
                         }),
