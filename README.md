@@ -1,21 +1,35 @@
 # Mati-Tech Portfolio
 
-This repository contains two versions of the Mati-Tech portfolio website:
+Live site: https://mati-tech.onrender.com (English) · https://mati-tech.onrender.com/ru/ (Russian)
+
+## Live website: static HTML in `public/`
+
+The live portfolio is plain static HTML and CSS, with no framework and no JavaScript, so it opens instantly and search engines can read every word.
+
+- **Edit the content** in `website/content.py` (all texts in English and Russian, projects, certificates, skills).
+- **Rebuild** with `python3 website/build.py`. This regenerates `public/` (pages, `sitemap.xml`, `robots.txt`, manifest). It needs only Python 3, with no packages.
+- **Deploy**: commit `public/` and push. `render.yaml` publishes `public/` as a Render static site; there is no build step.
+- **SEO** included: title and description per language, canonical and `hreflang` links, Open Graph and Twitter cards (`public/img/og-matiullah-aziz.jpg`), schema.org `Person`/`ProfilePage` JSON-LD, sitemap and robots.txt.
+- **CV** download: `public/files/Matiullah_Aziz_CV.pdf`. Replace the file to update it.
+
+## Older versions
+
+This repository also keeps two earlier versions of the portfolio. They are not deployed:
 
 1. A Flutter portfolio application at the repository root.
 2. A server-rendered Jaspr site in `site/`, backed by an optional Directus CMS.
-
-The two implementations share the goal of presenting profile information, education, skills, certifications, projects and a contact section, but they have separate build and run workflows.
 
 ## Repository layout
 
 | Path | Purpose |
 |---|---|
-| `lib/` | Flutter portfolio application and page sections |
+| `public/` | **Live static website** (generated, served by Render) |
+| `website/` | Content and generator for `public/` |
+| `lib/` | Flutter portfolio application and page sections (older version) |
 | `assets/` | Portfolio images, certification images and CV document |
-| `site/` | Jaspr server-rendered website, localized content, contact handler and Directus client |
+| `site/` | Jaspr server-rendered website, localized content, contact handler and Directus client (older version) |
 | `directus/` | Local Directus CMS Docker Compose setup and environment template |
-| `render.yaml` | Render Static Site build for the Flutter web application |
+| `render.yaml` | Render static site that publishes `public/` |
 
 The server-rendered implementation has a more detailed guide in [site/README.md](site/README.md).
 
@@ -39,7 +53,7 @@ To build the Flutter web version:
 flutter build web --release
 ```
 
-The Render Blueprint downloads the pinned Flutter SDK, enables web support, resolves packages and builds the web output in `build/web`.
+The Flutter version is no longer deployed; `render.yaml` now publishes the static site in `public/`.
 
 ## Server-rendered Jaspr site
 
