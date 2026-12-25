@@ -2,6 +2,8 @@
 
 Live site: https://mati-tech.onrender.com (English) · https://mati-tech.onrender.com/ru/ (Russian)
 
+> **AI agents and contributors:** start with [`AGENT.md`](AGENT.md), which covers structure, rules, deploy and verification. The task backlog is in [`IMPROVEMENT.md`](IMPROVEMENT.md).
+
 ## Live website: static HTML in `public/`
 
 The live portfolio is plain static HTML and CSS, with no framework and no JavaScript, so it opens instantly and search engines can read every word.
