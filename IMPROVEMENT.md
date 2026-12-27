@@ -14,7 +14,7 @@ Items marked **(owner)** need Matiullah himself: his Render or Google account, a
 
 ## P1: get found by search engines
 
-- [ ] **(owner)** Add the site to **Google Search Console** (HTML-tag verification). Put the `<meta name="google-site-verification" ...>` tag in `head()` in `website/build.py`, then submit `/sitemap.xml`.
+- [ ] **(owner)** Finish **Google Search Console**: the verification file `public/google0a22d95c5e774585.html` is in place. Once the site is live, click **Verify** in Search Console, then submit `/sitemap.xml`.
 - [ ] **(owner)** Add the site to **Yandex Webmaster**. This matters for Russian recruiters. Add the `yandex-verification` meta tag the same way and submit the sitemap.
 - [ ] Put the website link on every profile: GitHub profile and its README, LinkedIn, hh.ru CV, Habr Career, Telegram. These backlinks help ranking.
 - [ ] **(owner)** Decide on a custom domain. The old `mati-tech.info` is still listed in some places. If it's connected in Render, update `BASE_URL` in `website/content.py` and rebuild.
