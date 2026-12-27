@@ -83,7 +83,9 @@ Also open the page in a browser at phone width (390 px) and desktop width (1366 
 
 Already in the pages: per-language `<title>` and description, canonical, `hreflang` (en, ru, x-default), Open Graph and Twitter tags (`/img/og-matiullah-aziz.jpg`), schema.org `ProfilePage` + `Person` JSON-LD, `sitemap.xml` and `robots.txt`.
 
-Still needs the owner (see `IMPROVEMENT.md`): Google Search Console and Yandex Webmaster verification. Put the verification `<meta>` tags in `head()` in `website/build.py`, rebuild, deploy, and then submit `https://mati-tech.onrender.com/sitemap.xml`.
+Google Search Console verification file: `public/google0a22d95c5e774585.html`. **Never delete or rename it**, or Google loses verification. `build.py` doesn't touch it.
+
+Still needs the owner (see `IMPROVEMENT.md`): clicking Verify in Google Search Console once the site is live, and Yandex Webmaster verification. Put the verification `<meta>` tags in `head()` in `website/build.py`, rebuild, deploy, and then submit `https://mati-tech.onrender.com/sitemap.xml`.
 
 ## 5. Facts about the owner, for content
 
@@ -99,5 +101,6 @@ Still needs the owner (see `IMPROVEMENT.md`): Google Search Console and Yandex W
 
 Add one line per task, newest first.
 
+- 2026-12-27: Added the Google Search Console verification file `public/google0a22d95c5e774585.html`.
 - 2026-12-25: Added AGENT.md and IMPROVEMENT.md.
 - 2026-12-25: PR #2. Replaced Flutter site with static `public/` (EN + RU), SEO, new content. Deploy not yet confirmed live (see §3).
