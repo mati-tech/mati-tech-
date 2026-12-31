@@ -36,9 +36,10 @@ jobs:
           import re
 
           output = Path("public")
-          base_path = "/mati-tech-"
+          custom_domain = (output / "CNAME").is_file()
+          base_path = "" if custom_domain else "/mati-tech-"
           old_domain = "https://mati-tech.onrender.com"
-          new_domain = "https://mati-tech.github.io/mati-tech-"
+          new_domain = "https://founder.azizlabs.tech" if custom_domain else "https://mati-tech.github.io/mati-tech-"
           text_extensions = {".html", ".css", ".js", ".json", ".webmanifest", ".xml", ".txt"}
 
           for file in output.rglob("*"):
