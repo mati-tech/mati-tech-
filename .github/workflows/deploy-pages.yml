@@ -64,7 +64,7 @@ jobs:
                   return name + "=" + quote + value + quote
 
               content = re.sub(
-                  r'\\b(href|src|poster|srcset|imagesrcset)=(["\\'])(.*?)\\2',
+                  r"""(?i)\b(href|src|poster|srcset|imagesrcset)=(["'])(.*?)\2""",
                   rewrite_attribute,
                   content,
                   flags=re.IGNORECASE,
