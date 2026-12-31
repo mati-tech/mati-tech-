@@ -49,9 +49,23 @@ jobs:
               content = content.replace(old_domain, new_domain)
 
               # Prefix root-relative HTML asset and navigation URLs for a project site.
+              def rewrite_attribute(match):
+                  name, quote, value = match.group(1), match.group(2), match.group(3)
+                  if name.lower() in {"srcset", "imagesrcset"}:
+                      items = []
+                      for item in value.split(","):
+                          item = item.strip()
+                          if item.startswith("/") and not item.startswith("//"):
+                              item = base_path + item
+                          items.append(item)
+                      value = ", ".join(items)
+                  elif value.startswith("/") and not value.startswith("//"):
+                      value = base_path + value
+                  return name + "=" + quote + value + quote
+
               content = re.sub(
-                  r'((?:href|src|poster|srcset|imagesrcset)=["\'])/(?!/)',
-                  lambda match: match.group(1) + base_path + "/",
+                  r'\\b(href|src|poster|srcset|imagesrcset)=(["\\'])(.*?)\\2',
+                  rewrite_attribute,
                   content,
                   flags=re.IGNORECASE,
               )
